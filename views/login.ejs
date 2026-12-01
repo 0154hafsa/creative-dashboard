@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PIMS College</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e8f0ff, #f5f7fc, #dce8ff);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .container { width: 450px; max-width: 100%; }
+        .card {
+            border: none;
+            border-radius: 18px !important;
+            background: #ffffff;
+            box-shadow: 0 15px 40px rgba(31, 65, 114, 0.13) !important;
+        }
+        .card-body { padding: 38px 35px; }
+        h4 { font-weight: 700; color: #173b70; font-size: 25px; margin-bottom: 8px; }
+        .subtitle { color: #7b8798; font-size: 14px; }
+        .form-control {
+            height: 48px;
+            border: 1px solid #dce3ed !important;
+            border-radius: 9px;
+            padding: 12px 15px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .form-control:focus {
+            border-color: #326bc5 !important;
+            box-shadow: 0 0 0 3px rgba(50, 107, 197, 0.12);
+        }
+        .form-control::placeholder { color: #a0aaba; }
+        .btn-primary {
+            height: 49px;
+            border: none;
+            border-radius: 9px;
+            background: #245bb5;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background: #17458f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(36, 91, 181, 0.2);
+        }
+        @media (max-width: 480px) {
+            .container { width: 100%; padding: 15px; }
+            .card-body { padding: 30px 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card shadow rounded-4">
+            <div class="card-body">
+
+                <div class="text-center mb-4">
+                    <h4>Welcome Back!</h4>
+                    <p class="subtitle">Login to continue your learning journey.</p>
+                </div>
+
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div class="alert alert-danger py-2 px-3 rounded-3 small fw-semibold text-center" role="alert">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <form action="/login" method="POST">
+                    <div class="mb-3">
+                        <input type="email" name="email"
+                               placeholder="Enter your email"
+                               maxlength="50"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <input type="password" name="password"
+                               placeholder="Enter your password (min 6 chars)"
+                               minlength="6"
+                               maxlength="25"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="d-grid mb-2">
+                        <button class="btn btn-primary btn-lg">
+                            Login
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

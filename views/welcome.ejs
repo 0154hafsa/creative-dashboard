@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIMS College - Welcome</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f0ff, #f5f7fc, #dce8ff);
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+        }
+        .welcome-section {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 55px 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(31,65,114,0.13);
+            margin: 25px auto;
+            max-width: 1100px;
+        }
+        .welcome-title { color: #173b70; font-size: 38px; font-weight: 700; }
+        .welcome-text { color: #7b8798; font-size: 17px; margin-top: 12px; }
+        .college-icon { font-size: 55px; margin-bottom: 15px; }
+        .add-btn {
+            background: #245bb5; border: none; color: white; padding: 14px 38px;
+            border-radius: 10px; font-size: 17px; font-weight: 600; margin-top: 20px; transition: 0.3s;
+        }
+        .add-btn:hover { background: #17458f; color: white; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(36,91,181,0.2); }
+        .dashboard-btn {
+            display: inline-block; background: white; color: #245bb5; border: 2px solid #245bb5;
+            padding: 14px 38px; border-radius: 10px; font-size: 17px; font-weight: 600;
+            margin-top: 15px; text-decoration: none; transition: 0.3s;
+        }
+        .dashboard-btn:hover { background: #17458f; color: white; transform: translateY(-2px); }
+        .student-form {
+            display: none; background: white; border-radius: 20px; padding: 35px;
+            margin: 30px auto; max-width: 900px; box-shadow: 0 15px 40px rgba(31,65,114,0.13);
+        }
+        .form-heading { color: #173b70; font-weight: 700; text-align: center; font-size: 30px; }
+        .form-subtitle { color: #7b8798; font-size: 14px; }
+        .form-label { color: #173b70; font-weight: 600; font-size: 14px; }
+        .form-control, .form-select {
+            border: 1px solid #dce3ed; border-radius: 9px; padding: 12px; font-size: 14px; transition: 0.3s;
+        }
+        .form-control:focus, .form-select:focus { border-color: #326bc5; box-shadow: 0 0 0 3px rgba(50,107,197,0.12); }
+        .form-control::placeholder { color: #a0aaba; }
+        .form-control.is-valid { border-color: #198754 !important; }
+        .form-control.is-invalid { border-color: #dc3545 !important; }
+        .section-heading {
+            color: #245bb5; font-size: 18px; font-weight: 700; border-bottom: 1px solid #dce3ed;
+            padding-bottom: 10px; margin-bottom: 20px; margin-top: 15px;
+        }
+        .save-btn {
+            background: #245bb5; color: white; border: none; padding: 13px;
+            border-radius: 9px; font-size: 17px; font-weight: 600; transition: 0.3s;
+        }
+        .save-btn:hover { background: #17458f; }
+        .cancel-btn { border: 1px solid #245bb5; color: #245bb5; padding: 12px; border-radius: 9px; background: white; }
+        .cancel-btn:hover { background: #e8f0ff; color: #17458f; }
+        .footer-text { text-align: center; color: #7b8798; font-size: 13px; margin-top: 25px; }
+        @media(max-width: 576px) {
+            .welcome-title { font-size: 27px; }
+            .student-form { padding: 22px 16px; }
+            .welcome-section { padding: 35px 15px; }
+            .form-heading { font-size: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-section">
+        <div class="college-icon">🎓</div>
+        <h1 class="welcome-title">Welcome to PIMS College</h1>
+        <p class="welcome-text">Learn • Grow • Achieve</p>
+        <p class="text-muted">Your journey towards a brighter future starts here.</p>
+
+        <button class="add-btn" onclick="showForm()">+ Add Student</button>
+        <br>
+        <a href="/dashboard" class="dashboard-btn">📊 View Dashboard</a>
+    </div>
+
+    <div class="student-form" id="studentForm">
+        <h2 class="form-heading">✨ Add New Student</h2>
+        <p class="text-center form-subtitle mb-4">Please fill in the student information below</p>
+
+        <div id="admissionErrorBox" class="alert alert-danger d-none rounded-3 fw-semibold" role="alert"></div>
+
+        <form onsubmit="addStudent(event)">
+            <h5 class="section-heading">👤 Personal Information</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Student Name *</label>
+                    <input type="text" name="student_name" id="studentNameInput" class="form-control live-alpha"
+                           placeholder="Only letters (3-30 chars)"
+                           minlength="3" maxlength="30"
+                           pattern="^[A-Za-z\s]{3,30}$"
+                           title="Only alphabets and spaces allowed (3 to 30 characters)" required>
+                    <small class="form-text text-muted live-msg"></small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Father Name *</label>
+                    <input type="text" name="father_name" id="fatherNameInput" class="form-control live-alpha"
+                           placeholder="Only letters (3-30 chars)"
+                           minlength="3" maxlength="30"
+                           pattern="^[A-Za-z\s]{3,30}$"
+                           title="Only alphabets and spaces allowed (3 to 30 characters)" required>
+                    <small class="form-text text-muted live-msg"></small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Gender *</label>
+                    <select name="gender" class="form-select" required>
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">🎂 Date of Birth *</label>
+                    <input type="date" name="date_of_birth" id="date_of_birth" class="form-control" required>
+                    <small class="text-muted" id="agePreviewText"></small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">CNIC / B-Form</label>
+                    <input type="text" name="cnic" id="cnicInput" class="form-control"
+                           placeholder="35202-1234567-1 (Auto-formatted)"
+                           maxlength="15"
+                           pattern="^(\d{13}|\d{5}-\d{7}-\d{1})$"
+                           title="Enter 13 digits (auto-formats to XXXXX-XXXXXXX-X)">
+                    <small class="form-text text-muted" id="cnicMsg"></small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Religion</label>
+                    <select name="religion" class="form-select">
+                        <option value="">Select Religion</option>
+                        <option>Islam</option>
+                        <option>Christianity</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <h5 class="section-heading">📞 Contact Information</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Student Phone Number *</label>
+                    <input type="tel" name="phone" id="phoneInput" class="form-control live-phone"
+                           placeholder="03XXXXXXXXX (11 digits)"
+                           minlength="11" maxlength="11"
+                           pattern="^03[0-9]{9}$"
+                           title="Must be 11 digits starting with 03 (e.g., 03001234567)" required>
+                    <small class="form-text text-muted live-msg"></small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control"
+                           placeholder="Enter email address" maxlength="50">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Guardian Phone Number *</label>
+                    <input type="tel" name="guardian_phone" id="guardianPhoneInput" class="form-control live-phone"
+                           placeholder="03XXXXXXXXX (11 digits)"
+                           minlength="11" maxlength="11"
+                           pattern="^03[0-9]{9}$"
+                           title="Must be 11 digits starting with 03" required>
+                    <small class="form-text text-muted live-msg"></small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">City</label>
+                    <input type="text" name="city" class="form-control live-alpha"
+                           placeholder="e.g., Lahore"
+                           minlength="3" maxlength="25"
+                           pattern="^[A-Za-z\s]{3,25}$"
+                           title="Only alphabets allowed (3 to 25 characters)">
+                    <small class="form-text text-muted live-msg"></small>
+                </div>
+
+                <div class="col-12 mb-3">
+                    <div class="d-flex justify-content-between">
+                        <label class="form-label">Home Address *</label>
+                        <small class="text-muted" id="addrCount">0 / 100</small>
+                    </div>
+                    <textarea name="address" id="addressInput" class="form-control" rows="2"
+                              placeholder="Enter complete address (10-100 chars)"
+                              minlength="10" maxlength="100" required></textarea>
+                </div>
+            </div>
+
+            <h5 class="section-heading">🎓 Academic Information</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Class / Program *</label>
+                    <select name="class" id="classSelect" class="form-select" required>
+                        <option value="">Select Class / Program</option>
+                        <optgroup label="Intermediate">
+                            <option value="FA">FA</option>
+                            <option value="FSc Pre-Medical">FSc Pre-Medical</option>
+                            <option value="FSc Pre-Engineering">FSc Pre-Engineering</option>
+                            <option value="ICS Physics">ICS Physics</option>
+                            <option value="ICS Statistics">ICS Statistics</option>
+                            <option value="I.Com">I.Com</option>
+                            <option value="General Science">General Science</option>
+                        </optgroup>
+                        <optgroup label="Bachelor / Higher Education">
+                            <option value="ADP">ADP</option>
+                            <option value="BS Computer Science">BS Computer Science</option>
+                            <option value="BS Information Technology">BS Information Technology</option>
+                            <option value="BS Software Engineering">BS Software Engineering</option>
+                            <option value="BS Mathematics">BS Mathematics</option>
+                            <option value="BS English">BS English</option>
+                            <option value="BS Physics">BS Physics</option>
+                            <option value="BS Chemistry">BS Chemistry</option>
+                            <option value="BS Business Administration">BS Business Administration</option>
+                            <option value="Other">Other</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Previous Qualification *</label>
+                    <select name="previous_qualification" id="qualSelect" class="form-select" required>
+                        <option value="">Select Qualification</option>
+                        <option value="Matric">Matric</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="ADP">ADP</option>
+                        <option value="Bachelor">Bachelor</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <small class="text-danger fw-semibold d-none" id="eligibilityWarn"></small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Previous School / College</label>
+                    <input type="text" name="school_name" class="form-control"
+                           placeholder="Max 45 characters" maxlength="45">
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Obtained Marks</label>
+                    <input type="number" name="obtained_marks" id="obtainedInput" class="form-control"
+                           placeholder="0 - 1200" min="0" max="1200">
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Total Marks</label>
+                    <input type="number" name="total_marks" id="totalInput" class="form-control"
+                           placeholder="1 - 1200" min="1" max="1200">
+                </div>
+
+                <div class="col-12 mb-3 d-none" id="percentageBanner">
+                    <div class="p-2 px-3 rounded-3 d-flex justify-content-between align-items-center" id="percentageBox">
+                        <span class="fw-semibold" id="percentageText"></span>
+                        <span class="badge" id="gradeBadge"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Admission Date *</label>
+                    <input type="date" name="admission_date" id="admission_date" class="form-control" required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Session</label>
+                    <select name="session" class="form-select">
+                        <option value="">Select Session</option>
+                        <option>2026-2027</option>
+                        <option>2027-2028</option>
+                        <option>2028-2029</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Admission Type</label>
+                    <select name="admission_type" class="form-select">
+                        <option value="">Select Admission Type</option>
+                        <option>New Admission</option>
+                        <option>Transfer</option>
+                        <option>Re-Admission</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="save-btn">✓ Add Student</button>
+                <button type="button" class="btn cancel-btn" onclick="hideForm()">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <p class="footer-text">© 2026 PIMS College | All Rights Reserved</p>
+
+    <script>
+        const dobInput = document.getElementById("date_of_birth");
+        const admissionDateInput = document.getElementById("admission_date");
+        const errorBox = document.getElementById("admissionErrorBox");
+        const cnicInput = document.getElementById("cnicInput");
+        const classSelect = document.getElementById("classSelect");
+        const qualSelect = document.getElementById("qualSelect");
+        const eligibilityWarn = document.getElementById("eligibilityWarn");
+        const obtainedInput = document.getElementById("obtainedInput");
+        const totalInput = document.getElementById("totalInput");
+
+        const bachelorPrograms = [
+            "ADP", "BS Computer Science", "BS Information Technology",
+            "BS Software Engineering", "BS Mathematics", "BS English",
+            "BS Physics", "BS Chemistry", "BS Business Administration"
+        ];
+
+        function showError(msg) {
+            errorBox.textContent = msg;
+            errorBox.classList.remove("d-none");
+            errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function setDateLimits() {
+            const today = new Date();
+            const minAgeYear = today.getFullYear() - 14;
+            const month = String(today.getMonth() + 1).padStart(2, "0");
+            const day = String(today.getDate()).padStart(2, "0");
+            dobInput.max = `${minAgeYear}-${month}-${day}`;
+            dobInput.min = "1985-01-01";
+
+            admissionDateInput.min = "2026-01-01";
+            admissionDateInput.max = "2027-12-31";
+        }
+        setDateLimits();
+
+        // 1. Live Age Calculation
+        function calculateAge(dobStr) {
+            if (!dobStr) return null;
+            const dob = new Date(dobStr);
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+            return age;
+        }
+
+        dobInput.addEventListener("change", () => {
+            const age = calculateAge(dobInput.value);
+            const preview = document.getElementById("agePreviewText");
+            if (age !== null) {
+                preview.textContent = `Calculated Age: ${age} years`;
+                preview.className = age < 14 ? "text-danger fw-bold" : "text-success fw-semibold";
+            }
+        });
+
+        // 2. CNIC Auto-Dash Formatter (35202-1234567-1)
+        cnicInput.addEventListener("input", function () {
+            let digits = this.value.replace(/\D/g, "").slice(0, 13);
+            if (digits.length > 12) {
+                this.value = `${digits.slice(0, 5)}-${digits.slice(5, 12)}-${digits.slice(12)}`;
+            } else if (digits.length > 5) {
+                this.value = `${digits.slice(0, 5)}-${digits.slice(5)}`;
+            } else {
+                this.value = digits;
+            }
+            const cnicMsg = document.getElementById("cnicMsg");
+            if (this.value === "") {
+                this.classList.remove("is-valid", "is-invalid");
+                cnicMsg.textContent = "";
+            } else if (/^\d{5}-\d{7}-\d{1}$/.test(this.value)) {
+                this.classList.add("is-valid");
+                this.classList.remove("is-invalid");
+                cnicMsg.textContent = "✓ Valid CNIC / B-Form format";
+                cnicMsg.className = "form-text text-success";
+            } else {
+                this.classList.add("is-invalid");
+                this.classList.remove("is-valid");
+                cnicMsg.textContent = "Enter all 13 digits";
+                cnicMsg.className = "form-text text-danger";
+            }
+        });
+
+        // 3. Live Green/Red Border Validation for Names & Phones
+        document.querySelectorAll(".live-alpha").forEach((el) => {
+            el.addEventListener("input", function () {
+                const msg = this.parentElement.querySelector(".live-msg");
+                if (!this.value) {
+                    this.classList.remove("is-valid", "is-invalid");
+                    if (msg) msg.textContent = "";
+                    return;
+                }
+                const valid = /^[A-Za-z\s]{3,30}$/.test(this.value.trim());
+                this.classList.toggle("is-valid", valid);
+                this.classList.toggle("is-invalid", !valid);
+                if (msg) {
+                    msg.textContent = valid ? "✓ Valid" : "Only letters allowed (min 3 characters)";
+                    msg.className = valid ? "form-text text-success live-msg" : "form-text text-danger live-msg";
+                }
+            });
+        });
+
+        document.querySelectorAll(".live-phone").forEach((el) => {
+            el.addEventListener("input", function () {
+                this.value = this.value.replace(/\D/g, "").slice(0, 11);
+                const msg = this.parentElement.querySelector(".live-msg");
+                const valid = /^03[0-9]{9}$/.test(this.value);
+                this.classList.toggle("is-valid", valid);
+                this.classList.toggle("is-invalid", !valid && this.value.length > 0);
+                if (msg) {
+                    msg.textContent = valid ? "✓ Valid Pakistani mobile number" : "Must be 11 digits starting with 03";
+                    msg.className = valid ? "form-text text-success live-msg" : "form-text text-danger live-msg";
+                }
+            });
+        });
+
+        // Address live counter
+        document.getElementById("addressInput").addEventListener("input", function () {
+            document.getElementById("addrCount").textContent = `${this.value.length} / 100`;
+        });
+
+        // 4. Academic Eligibility Check (Matric cannot apply for BS/ADP)
+        function checkAcademicEligibility() {
+            const selectedClass = classSelect.value;
+            const selectedQual = qualSelect.value;
+            if (bachelorPrograms.includes(selectedClass) && selectedQual === "Matric") {
+                eligibilityWarn.textContent = `⚠ ${selectedClass} requires at least Intermediate qualification (Matric is not eligible).`;
+                eligibilityWarn.classList.remove("d-none");
+                return false;
+            }
+            eligibilityWarn.classList.add("d-none");
+            return true;
+        }
+        classSelect.addEventListener("change", checkAcademicEligibility);
+        qualSelect.addEventListener("change", checkAcademicEligibility);
+
+        // 5. Live Percentage & Grade Calculator
+        function updatePercentage() {
+            const obt = Number(obtainedInput.value);
+            const tot = Number(totalInput.value);
+            const banner = document.getElementById("percentageBanner");
+            const box = document.getElementById("percentageBox");
+            const text = document.getElementById("percentageText");
+            const badge = document.getElementById("gradeBadge");
+
+            if (obtainedInput.value === "" || totalInput.value === "" || tot <= 0) {
+                banner.classList.add("d-none");
+                return;
+            }
+
+            banner.classList.remove("d-none");
+            if (obt < 0 || obt > tot) {
+                box.className = "p-2 px-3 rounded-3 d-flex justify-content-between align-items-center bg-danger-subtle text-danger";
+                text.textContent = "Invalid Marks: Obtained marks cannot exceed Total marks.";
+                badge.className = "badge bg-danger";
+                badge.textContent = "Error";
+                return;
+            }
+
+            const pct = ((obt / tot) * 100).toFixed(1);
+            let grade = "F";
+            if (pct >= 80) grade = "A+";
+            else if (pct >= 70) grade = "A";
+            else if (pct >= 60) grade = "B";
+            else if (pct >= 50) grade = "C";
+            else if (pct >= 33) grade = "D";
+
+            if (pct < 33) {
+                box.className = "p-2 px-3 rounded-3 d-flex justify-content-between align-items-center bg-danger-subtle text-danger";
+                text.textContent = `Percentage: ${pct}% — Minimum 33% required for admission.`;
+                badge.className = "badge bg-danger";
+                badge.textContent = "Not Eligible";
+            } else {
+                box.className = "p-2 px-3 rounded-3 d-flex justify-content-between align-items-center bg-success-subtle text-success";
+                text.textContent = `Academic Score: ${pct}%`;
+                badge.className = "badge bg-success";
+                badge.textContent = `Grade ${grade}`;
+            }
+        }
+        obtainedInput.addEventListener("input", updatePercentage);
+        totalInput.addEventListener("input", updatePercentage);
+
+        function showForm() {
+            const formBox = document.getElementById("studentForm");
+            formBox.style.display = "block";
+            formBox.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function hideForm() {
+            document.getElementById("studentForm").style.display = "none";
+            errorBox.classList.add("d-none");
+        }
+
+        async function addStudent(event) {
+            event.preventDefault();
+            errorBox.classList.add("d-none");
+            const form = event.target;
+            const data = Object.fromEntries(new FormData(form).entries());
+
+            if (!checkAcademicEligibility()) {
+                showError(`Eligibility Error: ${data.class} requires at least Intermediate qualification.`);
+                return;
+            }
+
+            const age = calculateAge(data.date_of_birth);
+            if (bachelorPrograms.includes(data.class) && age < 16) {
+                showError(`Age Error: Student must be at least 16 years old for ${data.class} (Current age: ${age}).`);
+                return;
+            }
+            if (age < 14) {
+                showError("Age Error: Student must be at least 14 years old for college admission.");
+                return;
+            }
+
+            if (data.phone === data.guardian_phone) {
+                showError("Student phone number and Guardian phone number cannot be the same.");
+                return;
+            }
+
+            if (data.obtained_marks !== "" && data.total_marks === "") {
+                showError("Please enter Total Marks along with Obtained Marks.");
+                return;
+            }
+
+            if (data.obtained_marks !== "" && data.total_marks !== "") {
+                const obt = Number(data.obtained_marks);
+                const tot = Number(data.total_marks);
+                if (obt < 0 || tot <= 0 || obt > tot) {
+                    showError("Obtained marks cannot be greater than Total marks.");
+                    return;
+                }
+                if ((obt / tot) * 100 < 33) {
+                    showError("Minimum 33% marks are required for admission.");
+                    return;
+                }
+            }
+
+            const response = await fetch("/admission", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            if (response.ok) {
+                window.location.href = "/dashboard";
+            } else {
+                showError(result.message || "Error saving admission record.");
+            }
+        }
+    </script>
+</body>
+</html>
